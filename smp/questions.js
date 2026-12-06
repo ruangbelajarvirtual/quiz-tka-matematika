@@ -165,7 +165,7 @@ window.questions = [
     type: "PG",
     question: "23. Dalam sebuah kantong terdapat 5 bola merah, 3 bola biru, dan 2 bola kuning. Sebuah bola diambil secara acak. Peluang terambil bola yang bukan berwarna merah adalah ....",
     options: ["1/5", "1/3", "1/2", "2/3"],
-    answer: 3,
+    answer: 2,
     explanation: "Jumlah seluruh bola = 5 + 3 + 2 = 10. Bola bukan merah = 3 + 2 = 5. Peluang = 5/10 = 1/2. Catatan: pilihan yang benar adalah 1/2."
   },
   {
@@ -180,7 +180,7 @@ window.questions = [
     image: "../images/q25_kolam.png",
     question: "25. Sebuah kolam berbentuk persegi panjang memiliki panjang 12 m dan lebar 8 m. Di sekeliling kolam dibuat jalan setapak dengan lebar 1 m. Luas seluruh daerah kolam dan jalan setapak adalah ....",
     options: ["100 m²", "110 m²", "120 m²", "140 m²"],
-    answer: 2,
+    answer: 3,
     explanation: "Panjang keseluruhan = 12 + 2 = 14 m. Lebar keseluruhan = 8 + 2 = 10 m. Luas = 14 × 10 = 140 m². Catatan: jawaban yang benar adalah 140 m²."
   },
   {
