@@ -206,6 +206,7 @@ window.questions = [
     type: "PG",
     question: "29. Sebuah tangki berbentuk tabung memiliki jari-jari 7 cm dan tinggi 20 cm. Jika π = 22/7, volume tangki tersebut adalah ....",
     options: ["2.640 cm³", "3.080 cm³", "3.520 cm³", "4.400 cm³"],
+    image: "../images/tabung1.PNG",
     answer: 1,
     explanation: "Volume tabung = π × r² × t = 22/7 × 7 × 7 × 20 = 3.080 cm³. Catatan: jawaban yang benar adalah pilihan B."
   },
