@@ -192,7 +192,7 @@ window.questions = [
   },
   {
     type: "PG",
-    image: "../images/q27_bak_air.png.PNG",
+    image: "../images/q27_bak_air.png",
     question: "27. Sebuah bak air berbentuk balok memiliki panjang 80 cm, lebar 50 cm, dan tinggi 60 cm. Jika bak diisi air sebanyak 3/4 bagian, volume air di dalam bak adalah ....",
     options: ["120 liter", "150 liter", "180 liter", "240 liter"],
     answer: 2,
