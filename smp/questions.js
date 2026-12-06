@@ -1,4 +1,3 @@
-
 window.questions = [
   {
     type: "PG",
@@ -74,7 +73,7 @@ window.questions = [
     options: ["3", "4", "5", "6"],
     answer: 3,
     explanation: "6x − 3 = 4x + 9. Maka 2x = 12 sehingga x = 6."
-  }, 
+  },
   {
     type: "PG",
     question: "11. Harga 2 pensil dan 3 buku adalah Rp19.000,00. Harga 1 pensil dan 2 buku adalah Rp12.000,00. Harga sebuah buku adalah ....",
@@ -84,6 +83,7 @@ window.questions = [
   },
   {
     type: "PG",
+    image: "../images/q12_taman.png",
     question: "12. Sebuah taman berbentuk persegi panjang memiliki panjang (x + 5) meter dan lebar x meter. Jika keliling taman 34 meter, luas taman adalah ....",
     options: ["60 m²", "64 m²", "66 m²", "72 m²"],
     answer: 2,
@@ -105,6 +105,7 @@ window.questions = [
   },
   {
     type: "PG",
+    image: "../images/q15_tangga.png",
     question: "15. Sebuah tangga sepanjang 10 m disandarkan pada dinding. Jarak kaki tangga ke dinding 6 m. Tinggi ujung tangga dari tanah adalah ....",
     options: ["6 m", "7 m", "8 m", "9 m"],
     answer: 2,
@@ -126,6 +127,7 @@ window.questions = [
   },
   {
     type: "PG",
+    image: "../images/q18_peta.png",
     question: "18. Pada peta berskala 1 : 250.000, jarak dua kota adalah 6 cm. Jarak sebenarnya kedua kota tersebut adalah ....",
     options: ["1,5 km", "6 km", "15 km", "150 km"],
     answer: 2,
@@ -145,7 +147,6 @@ window.questions = [
     answer: 1,
     explanation: "7² + 24² = 49 + 576 = 625 = 25². Berdasarkan Teorema Pythagoras, segitiga tersebut merupakan segitiga siku-siku."
   },
-  
   {
     type: "PG",
     question: "21. Sebuah toko memberikan diskon 20% untuk semua barang. Rina membeli sebuah tas dengan harga setelah diskon Rp160.000,00. Harga tas sebelum diskon adalah ....",
@@ -176,6 +177,7 @@ window.questions = [
   },
   {
     type: "PG",
+    image: "../images/q25_kolam.png",
     question: "25. Sebuah kolam berbentuk persegi panjang memiliki panjang 12 m dan lebar 8 m. Di sekeliling kolam dibuat jalan setapak dengan lebar 1 m. Luas seluruh daerah kolam dan jalan setapak adalah ....",
     options: ["100 m²", "110 m²", "120 m²", "140 m²"],
     answer: 2,
@@ -190,6 +192,7 @@ window.questions = [
   },
   {
     type: "PG",
+    image: "../images/q27_bak_air.png",
     question: "27. Sebuah bak air berbentuk balok memiliki panjang 80 cm, lebar 50 cm, dan tinggi 60 cm. Jika bak diisi air sebanyak 3/4 bagian, volume air di dalam bak adalah ....",
     options: ["120 liter", "150 liter", "180 liter", "240 liter"],
     answer: 2,
@@ -218,5 +221,3 @@ window.questions = [
     explanation: "Jumlah buku = 120 + 150 + 180 = 450. Persentase pencapaian = 450/500 × 100% = 90%."
   }
 ];
-
-
