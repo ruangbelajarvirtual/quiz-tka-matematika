@@ -54,7 +54,7 @@ sup{font-size:.72em;line-height:0;vertical-align:super}
   <div class="nav-bottom"><button class="nav-btn prev" onclick="previousQuestion()">← Soal sebelumnya</button><button class="nav-btn doubt" onclick="toggleDoubt()">☐ Ragu-ragu</button><button class="nav-btn next" onclick="nextQuestion()">Soal berikutnya →</button></div>
 </div></div>
 <div class="modal" id="modal"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle">Informasi</h2><button class="close" onclick="closeModal()">×</button></div><div class="modal-body" id="modalBody"></div></div></div>
-<script src="questions.js?v=1"></script>
+<script src="questions.js?v=2"></script>
 <script>
 const EXAM_DURATION_SECONDS=75*60;
 let currentQuestion=0,answers=[],doubts=[],fontSize=22,timeLeft=EXAM_DURATION_SECONDS,timerInterval=null,examFinished=false;
