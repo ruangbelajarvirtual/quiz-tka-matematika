@@ -135,7 +135,102 @@ function showInfo(){document.getElementById("modalTitle").textContent="Informasi
 function closeModal(){document.getElementById("modal").classList.remove("show");}
 document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)closeModal();});
 function answerIsCorrect(q,user){const type=getQuestionType(q);if(type==="PG")return user===q.answer;if(type==="MCMA"){const a=Array.isArray(user)?user:[],b=Array.isArray(q.answer)?q.answer:[];return a.length===b.length&&a.every(x=>b.includes(x));}if(type==="CATEGORY"){const a=Array.isArray(user)?user:[],b=(q.statements||[]).map(s=>s.answer);return a.length===b.length&&a.every((x,i)=>x===b[i]);}return false;}
-function finishExam(auto=false){if(!questions.length||examFinished)return;const unanswered=questions.filter((q,i)=>!isAnswered(q,answers[i])).length;if(!auto&&unanswered>0&&!confirm(`Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin menyelesaikan ujian?`))return;examFinished=true;if(timerInterval)clearInterval(timerInterval);const score=questions.reduce((total,q,i)=>total+(answerIsCorrect(q,answers[i])?1:0),0),percent=Math.round(score/questions.length*100);document.getElementById("modalTitle").textContent="Hasil Try Out";document.getElementById("modalBody").innerHTML=`<div class="result"><div>Skor Anda</div><div class="score">${percent}</div><div><b>${score}</b> benar dari <b>${questions.length}</b> soal</div><div>Alokasi waktu: 90 menit</div></div><div class="result-list">${questions.map((q,i)=>`<div class="explain"><b>Soal ${i+1} — ${answerIsCorrect(q,answers[i])?"Benar":"Salah"}</b>${q.explanation?`<br>${formatMath(q.explanation)}`:""}</div>`).join("")}</div>`;document.getElementById("modal").classList.add("show");}
+
+function finishExam(auto=false){
+  if(!questions.length||examFinished)return;
+
+  const unanswered=questions.filter((q,i)=>!isAnswered(q,answers[i])).length;
+
+  if(!auto&&unanswered>0&&!confirm(
+    `Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin menyelesaikan ujian?`
+  ))return;
+
+  examFinished=true;
+  if(timerInterval)clearInterval(timerInterval);
+
+  const score=questions.reduce(
+    (total,q,i)=>total+(answerIsCorrect(q,answers[i])?1:0),0
+  );
+
+  const percent=Math.round(score/questions.length*100);
+  const categories=["Bilangan","Aljabar","Geometri","Statistika","Peluang"];
+
+  const breakdown=categories.map(name=>{
+    const ids=questions
+      .map((q,i)=>q.category===name?i:-1)
+      .filter(i=>i>=0);
+
+    const correct=ids.filter(i=>
+      answerIsCorrect(questions[i],answers[i])
+    ).length;
+
+    const pct=ids.length?Math.round(correct/ids.length*100):0;
+
+    return {name,total:ids.length,correct,pct};
+  });
+
+  const bars=breakdown.map(x=>{
+    const color=x.pct<60?"#d69e25":
+      x.pct<75?"#3b82a6":"#15966a";
+
+    return `
+      <div style="margin:15px 0">
+        <div style="display:flex;justify-content:space-between;margin-bottom:7px">
+          <b>${x.name}</b><b>${x.pct}%</b>
+        </div>
+        <div style="height:10px;background:#edf0f3;border-radius:20px;overflow:hidden">
+          <div style="height:100%;width:${x.pct}%;background:${color};border-radius:20px"></div>
+        </div>
+        <small style="color:#64748b">${x.correct} benar dari ${x.total} soal</small>
+      </div>`;
+  }).join("");
+
+  const weak=breakdown.filter(x=>x.pct<70);
+
+  const advice=weak.length
+    ?weak.map(x=>`<li>Pelajari kembali materi <b>${x.name}</b> dan kerjakan latihan tambahan.</li>`).join("")
+    :"<li>Pertahankan kemampuan dengan latihan soal campuran secara berkala.</li>";
+
+  document.getElementById("modalTitle").textContent=
+    "Laporan Hasil TES AWAL";
+
+  document.getElementById("modalBody").innerHTML=`
+    <div class="result">
+      <div>Nilai keseluruhan</div>
+      <div class="score">${percent}/100</div>
+      <div><b>${score}</b> benar dari <b>${questions.length}</b> soal</div>
+      <div>Alokasi waktu: 90 menit</div>
+    </div>
+
+    <section style="padding:18px;border:1px solid #e2e8f0;border-radius:12px;margin:12px 0">
+      <h3>Pemetaan kemampuan berdasarkan materi</h3>
+      ${bars}
+      <p style="font-size:12px;color:#64748b">
+        Persentase dihitung berdasarkan jumlah soal benar pada setiap materi.
+      </p>
+    </section>
+
+    <section style="padding:18px;background:#f4f8ff;border-radius:12px">
+      <h3>Rekomendasi belajar</h3>
+      <ul style="padding-left:20px;line-height:1.7">${advice}</ul>
+    </section>
+
+    <h3 style="margin-top:24px">Pembahasan soal</h3>
+
+    <div class="result-list">
+      ${questions.map((q,i)=>`
+        <div class="explain">
+          <b>Soal ${i+1} (${q.category||"Materi"}) —
+          ${answerIsCorrect(q,answers[i])?"Benar":"Salah"}</b>
+          ${q.explanation?`<br>${formatMath(q.explanation)}`:""}
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  document.getElementById("modal").classList.add("show");
+}
+
 function startTimer(){const timer=document.getElementById("timer");timerInterval=setInterval(()=>{if(examFinished){clearInterval(timerInterval);return;}timeLeft--;if(timeLeft<=0){timeLeft=0;updateTimer();finishExam(true);return;}updateTimer();},1000);function updateTimer(){const h=Math.floor(timeLeft/3600),m=Math.floor((timeLeft%3600)/60),s=timeLeft%60;timer.textContent=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");}}
 renderQuestion();
 if(hasQuestionBank)startTimer();
