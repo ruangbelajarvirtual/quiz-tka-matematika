@@ -1,4 +1,3 @@
-
 window.questions = [
   // SOAL 1–15: PILIHAN GANDA
   {
@@ -39,6 +38,7 @@ window.questions = [
   {
     type: "PG",
     question: "6. Sebuah peta menggunakan skala 1 : 250.000. Jika jarak pada peta 7,2 cm, jarak sebenarnya adalah ....",
+    image: "q06_skala_peta.svg",
     options: ["12 km", "15 km", "18 km", "20 km"],
     answer: 2,
     explanation: "Jarak sebenarnya = 7,2 × 250.000 = 1.800.000 cm = 18 km."
@@ -60,6 +60,7 @@ window.questions = [
   {
     type: "PG",
     question: "9. Besar sudut sebuah segitiga berturut-turut adalah 2x, 3x, dan 4x. Besar sudut terbesar adalah ....",
+    image: "q09_sudut_segitiga.svg",
     options: ["60 derajat", "70 derajat", "80 derajat", "90 derajat"],
     answer: 2,
     explanation: "2x + 3x + 4x = 180. Jadi x = 20 dan sudut terbesar = 4 × 20 = 80 derajat."
@@ -67,6 +68,7 @@ window.questions = [
   {
     type: "PG",
     question: "10. Sebuah lingkaran memiliki jari-jari 7 cm. Keliling lingkaran tersebut adalah .... (Gunakan pi = 22/7)",
+    image: "q10_lingkaran.svg",
     options: ["22 cm", "44 cm", "88 cm", "154 cm"],
     answer: 1,
     explanation: "Keliling = 2 × pi × r = 2 × 22/7 × 7 = 44 cm."
@@ -74,6 +76,7 @@ window.questions = [
   {
     type: "PG",
     question: "11. Sebuah prisma memiliki alas berbentuk segitiga dengan panjang alas 8 cm dan tinggi 6 cm. Jika panjang prisma 10 cm, volumenya adalah ....",
+    image: "q11_prisma_segitiga.svg",
     options: ["120 cm3", "180 cm3", "240 cm3", "480 cm3"],
     answer: 2,
     explanation: "Luas alas = 1/2 × 8 × 6 = 24 cm2. Volume = 24 × 10 = 240 cm3."
@@ -95,6 +98,7 @@ window.questions = [
   {
     type: "PG",
     question: "14. Titik A(2, -3) ditranslasikan oleh (-4, 5). Koordinat bayangannya adalah ....",
+    image: "q14_translasi.svg",
     options: ["(6, -8)", "(-2, 2)", "(2, 2)", "(-6, 8)"],
     answer: 1,
     explanation: "Koordinat bayangan = (2 - 4, -3 + 5) = (-2, 2)."
@@ -224,6 +228,7 @@ window.questions = [
   {
     type: "MCMA",
     question: "27. Sebuah kubus memiliki panjang rusuk 4 cm. Pilih semua pernyataan yang benar.",
+    image: "q27_kubus.svg",
     options: [
       "Volume kubus adalah 64 cm3",
       "Luas permukaan kubus adalah 96 cm2",
@@ -248,6 +253,7 @@ window.questions = [
   {
     type: "MCMA",
     question: "29. Dalam sebuah kotak terdapat 5 bola merah, 3 bola biru, dan 2 bola kuning. Satu bola diambil secara acak. Pilih semua pernyataan yang benar.",
+    image: "q29_bola_peluang.svg",
     options: [
       "Peluang mengambil bola merah adalah 1/2",
       "Peluang mengambil bola biru adalah 3/10",
