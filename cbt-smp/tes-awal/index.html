@@ -39,7 +39,7 @@ sup{font-size:.72em;line-height:0;vertical-align:super}
   <div class="brand"><div class="logo">🎓</div><div><h1>RUANG BELAJAR VIRTUAL</h1><p>TES AWAL TKA MATEMATIKA SMP 2027</p></div></div>
   <div class="user">Peserta: Siswa TKA<br><small>Member Eksklusif</small></div>
 </header>
-<div class="app"><div class="exam">
+<div id="identityScreen" style="max-width:600px;margin:45px auto;padding:30px;background:white;border-radius:18px;box-shadow:0 12px 35px rgba(20,50,80,.16)">   <h2 style="text-align:center;color:#1757b8">IDENTITAS PESERTA</h2>   <p style="text-align:center">TES AWAL TKA MATEMATIKA SMP 2027</p>    <label><b>Nama Lengkap</b></label>   <input id="studentName" type="text" placeholder="Masukkan nama lengkap" style="width:100%;padding:14px;margin:9px 0 20px;border:1px solid #ccd5df;border-radius:9px;font-size:16px">    <label><b>Asal Sekolah</b></label>   <input id="studentSchool" type="text" placeholder="Masukkan asal sekolah" style="width:100%;padding:14px;margin:9px 0 22px;border:1px solid #ccd5df;border-radius:9px;font-size:16px">    <button onclick="startExam()" style="width:100%;padding:15px;background:#1757b8;color:white;border:0;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer">     MULAI TES   </button> </div>  <div class="app" id="examApp" style="display:none"><div class="exam">
   <div class="top">
     <div><h2 id="title">Soal nomor 1 dari 30</h2><div class="font-tools">Ukuran font soal:
       <button onclick="changeFont(-2)">A</button><button onclick="changeFont(0)">A</button><button onclick="changeFont(2)" style="font-size:23px">A</button>
@@ -232,8 +232,26 @@ function finishExam(auto=false){
 }
 
 function startTimer(){const timer=document.getElementById("timer");timerInterval=setInterval(()=>{if(examFinished){clearInterval(timerInterval);return;}timeLeft--;if(timeLeft<=0){timeLeft=0;updateTimer();finishExam(true);return;}updateTimer();},1000);function updateTimer(){const h=Math.floor(timeLeft/3600),m=Math.floor((timeLeft%3600)/60),s=timeLeft%60;timer.textContent=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");}}
-renderQuestion();
-if(hasQuestionBank)startTimer();
+function startExam(){
+  const name = document.getElementById("studentName").value.trim();
+  const school = document.getElementById("studentSchool").value.trim();
+
+  if(!name || !school){
+    alert("Nama lengkap dan asal sekolah wajib diisi.");
+    return;
+  }
+
+  window.studentInfo = {
+    name: name,
+    school: school
+  };
+
+  document.getElementById("identityScreen").style.display = "none";
+  document.getElementById("examApp").style.display = "block";
+
+  startTimer();
+}
+  renderQuestion();
 </script>
 </body>
 </html>
