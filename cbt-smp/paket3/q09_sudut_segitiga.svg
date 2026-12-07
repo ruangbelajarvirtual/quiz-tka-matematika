@@ -1,0 +1,10 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440">
+  <rect width="800" height="440" rx="28" fill="#f3f7fd"/>
+  <text x="400" y="55" text-anchor="middle" font-family="Arial" font-size="30" font-weight="bold" fill="#173b67">SUDUT-SUDUT SEGITIGA</text>
+  <path d="M190 350 L610 350 L390 105 Z" fill="#dcecff" stroke="#2166aa" stroke-width="7"/>
+  <text x="230" y="320" font-family="Arial" font-size="28" font-weight="bold" fill="#b84c35">2x</text>
+  <text x="555" y="320" font-family="Arial" font-size="28" font-weight="bold" fill="#b84c35">3x</text>
+  <text x="390" y="155" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#b84c35">4x</text>
+  <text x="400" y="405" text-anchor="middle" font-family="Arial" font-size="21" fill="#52677f">Jumlah sudut dalam segitiga = 180°</text>
+</svg>
