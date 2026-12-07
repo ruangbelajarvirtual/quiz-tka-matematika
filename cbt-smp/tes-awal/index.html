@@ -60,6 +60,24 @@ const EXAM_DURATION_SECONDS=90*60;
 let currentQuestion=0,answers=[],doubts=[],fontSize=22,timeLeft=EXAM_DURATION_SECONDS,timerInterval=null,examFinished=false;
 const hasQuestionBank=Array.isArray(window.questions)&&window.questions.length>0;
 const questions=hasQuestionBank?window.questions:[];
+  
+const topicByQuestionNumber = {
+  1:"Bilangan", 2:"Bilangan", 3:"Aljabar",
+  4:"Aljabar", 5:"Geometri", 6:"Bilangan",
+  7:"Aljabar", 8:"Geometri", 9:"Geometri",
+  10:"Geometri", 11:"Geometri", 12:"Statistika",
+  13:"Peluang", 14:"Aljabar", 15:"Geometri",
+  16:"Bilangan", 17:"Aljabar", 18:"Bilangan",
+  19:"Geometri", 20:"Statistika", 21:"Peluang",
+  22:"Geometri", 23:"Bilangan", 24:"Aljabar",
+  25:"Geometri", 26:"Geometri", 27:"Aljabar",
+  28:"Peluang", 29:"Statistika", 30:"Aljabar"
+};
+
+questions.forEach((q, i) => {
+  q.category = topicByQuestionNumber[i + 1] || "Lainnya";
+});
+
 if(hasQuestionBank){answers=Array(questions.length).fill(null);doubts=Array(questions.length).fill(false);}
 function getQuestionType(q){return q.type||"PG";}
 function isAnswered(q,a){const t=getQuestionType(q);if(t==="PG")return a!==null;if(t==="MCMA")return Array.isArray(a)&&a.length>0;if(t==="CATEGORY")return Array.isArray(a)&&a.length===q.statements.length&&a.every(x=>x!==null);return false;}
