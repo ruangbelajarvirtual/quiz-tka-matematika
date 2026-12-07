@@ -196,6 +196,13 @@ function finishExam(auto=false){
 
   document.getElementById("modalBody").innerHTML=`
     <div class="result">
+    
+<div style="padding:16px 18px;margin:16px 0;background:#f4f7fb;border:1px solid #d8e0ea;border-radius:12px">
+  <h3 style="margin:0 0 12px;color:#1757b8">Identitas Peserta</h3>
+  <div><b>Nama Lengkap:</b> ${escapeHtml(window.studentInfo?.name || "-")}</div>
+  <div><b>Asal Sekolah:</b> ${escapeHtml(window.studentInfo?.school || "-")}</div>
+</div>
+
       <div>Nilai keseluruhan</div>
       <div class="score">${percent}/100</div>
       <div><b>${score}</b> benar dari <b>${questions.length}</b> soal</div>
