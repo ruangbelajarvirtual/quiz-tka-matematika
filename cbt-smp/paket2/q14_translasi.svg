@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+    <rect width="800" height="420" rx="24" fill="#f3f7fd"/>
+    <text x="400" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#173b67">TRANSLASI PADA BIDANG KOORDINAT</text>
+    
+<g stroke="#c8d6e6" stroke-width="2"><path d="M100 90V350 M150 90V350 M200 90V350 M250 90V350 M300 90V350 M350 90V350 M400 90V350 M450 90V350 M500 90V350 M550 90V350 M600 90V350 M650 90V350 M700 90V350"/><path d="M100 100H700 M100 150H700 M100 200H700 M100 250H700 M100 300H700 M100 350H700"/></g>
+<path d="M100 250H715 M400 365V75" stroke="#40566f" stroke-width="4"/><circle cx="450" cy="200" r="11" fill="#1763b6"/>
+<text x="465" y="185" font-family="Arial" font-size="22" fill="#1763b6">A (2, 3)</text>
+<path d="M450 200L550 300" stroke="#e19a19" stroke-width="5" stroke-dasharray="10 8"/><path d="M536 296L550 300L546 286" fill="none" stroke="#e19a19" stroke-width="5"/>
+<text x="565" y="300" font-family="Arial" font-size="19" fill="#a56a00">4 ke kanan</text><text x="565" y="325" font-family="Arial" font-size="19" fill="#a56a00">2 ke bawah</text>
+    <text x="400" y="390" text-anchor="middle" font-family="Arial" font-size="18" fill="#52677f">Ilustrasi stimulus soal</text>
+    </svg>

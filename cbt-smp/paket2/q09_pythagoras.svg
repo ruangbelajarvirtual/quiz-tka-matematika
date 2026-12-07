@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+    <rect width="800" height="420" rx="24" fill="#f3f7fd"/>
+    <text x="400" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#173b67">SEGITIGA SIKU-SIKU</text>
+    
+<path d="M190 330 L190 120 L570 330 Z" fill="#dcecff" stroke="#1763b6" stroke-width="7"/>
+<path d="M190 295 L225 295 L225 330" fill="none" stroke="#e19a19" stroke-width="5"/>
+<g font-family="Arial" font-size="28" font-weight="bold" fill="#173b67"><text x="130" y="230">9 cm</text><text x="365" y="365">12 cm</text><text x="410" y="190" fill="#c04b36">? cm</text></g>
+    <text x="400" y="390" text-anchor="middle" font-family="Arial" font-size="18" fill="#52677f">Tentukan panjang sisi miring</text>
+    </svg>

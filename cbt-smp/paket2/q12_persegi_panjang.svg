@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+    <rect width="800" height="420" rx="24" fill="#f3f7fd"/>
+    <text x="400" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#173b67">PERSEGI PANJANG</text>
+    
+<rect x="220" y="125" width="380" height="190" fill="#dcecff" stroke="#1763b6" stroke-width="7"/>
+<g font-family="Arial" font-size="25" fill="#173b67"><text x="410" y="105" text-anchor="middle">Panjang = lebar + 3 cm</text><text x="410" y="355" text-anchor="middle">Keliling = 30 cm</text><text x="410" y="230" text-anchor="middle" fill="#1763b6">Luas = ?</text></g>
+    <text x="400" y="390" text-anchor="middle" font-family="Arial" font-size="18" fill="#52677f">Ilustrasi stimulus soal</text>
+    </svg>

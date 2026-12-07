@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+    <rect width="800" height="420" rx="24" fill="#f3f7fd"/>
+    <text x="400" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#173b67">DENAH PERJALANAN</text>
+    
+<path d="M100 120 Q220 70 320 155 T530 155 T700 250" fill="none" stroke="#8ab7df" stroke-width="18" stroke-linecap="round"/>
+<path d="M100 120 Q220 70 320 155 T530 155 T700 250" fill="none" stroke="white" stroke-width="4" stroke-dasharray="14 12"/>
+<circle cx="100" cy="120" r="20" fill="#2e9d69"/><circle cx="700" cy="250" r="20" fill="#df7545"/>
+<g font-family="Arial" font-size="25" font-weight="bold" fill="#173b67"><text x="85" y="85">A</text><text x="690" y="215">B</text></g>
+<rect x="240" y="285" width="320" height="65" rx="12" fill="white" stroke="#b8cce4" stroke-width="3"/>
+<text x="400" y="312" text-anchor="middle" font-family="Arial" font-size="22" fill="#173b67">Skala 1 : 50.000</text><text x="400" y="338" text-anchor="middle" font-family="Arial" font-size="19" fill="#52677f">Jarak denah 6 cm</text>
+    <text x="400" y="390" text-anchor="middle" font-family="Arial" font-size="18" fill="#52677f">Ilustrasi stimulus soal</text>
+    </svg>

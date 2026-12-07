@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+    <rect width="800" height="420" rx="24" fill="#f3f7fd"/>
+    <text x="400" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#173b67">TABUNG</text>
+    
+<path d="M280 135 C280 85 520 85 520 135 L520 320 C520 370 280 370 280 320 Z" fill="#dcecff" stroke="#1763b6" stroke-width="6"/>
+<ellipse cx="400" cy="135" rx="120" ry="42" fill="#edf5ff" stroke="#1763b6" stroke-width="6"/>
+<path d="M280 320 C280 370 520 370 520 320" fill="none" stroke="#1763b6" stroke-width="6"/>
+<path d="M400 135V320 M400 135H520" stroke="#df7545" stroke-width="4" stroke-dasharray="8 7"/>
+<g font-family="Arial" font-size="24" font-weight="bold"><text x="450" y="115" fill="#c04b36">r = 7 cm</text><text x="535" y="235" fill="#173b67">t = 10 cm</text></g>
+    <text x="400" y="390" text-anchor="middle" font-family="Arial" font-size="18" fill="#52677f">Tentukan volume tabung (π = 22/7)</text>
+    </svg>
