@@ -1,0 +1,11 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="330" viewBox="0 0 600 330">
+<rect width="600" height="330" fill="#f4f8ff" rx="16"/>
+<path d="M120 35 V270 H510" stroke="#475569" stroke-width="7" fill="none"/>
+<path d="M120 75 L300 270" stroke="#d97706" stroke-width="8" stroke-linecap="round"/>
+<path d="M120 75 L120 270 L300 270" stroke="#64748b" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<text x="95" y="165" font-size="20" text-anchor="end" fill="#174a80">12 m</text>
+<text x="210" y="295" font-size="20" text-anchor="middle" fill="#174a80">5 m</text>
+<text x="225" y="155" font-size="20" fill="#b45309">13 m</text>
+<text x="300" y="45" font-size="19" fill="#174a80" font-weight="bold">Tangga pada dinding</text>
+</svg>
