@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" rx="28" fill="#f3f7fd"/>
+<text x="400" y="48" text-anchor="middle" font-family="Arial" font-size="29" font-weight="bold" fill="#173b67">TRANSLASI TITIK PADA BIDANG KOORDINAT</text>
+<g stroke="#d2deeb" stroke-width="2">
+<path d="M100 100H700 M100 160H700 M100 220H700 M100 280H700 M100 340H700 M100 400H700 M160 80V420 M220 80V420 M280 80V420 M340 80V420 M400 80V420 M460 80V420 M520 80V420 M580 80V420 M640 80V420"/>
+</g>
+<path d="M400 80V420 M100 280H700" stroke="#52677f" stroke-width="4"/>
+<circle cx="520" cy="340" r="11" fill="#e15a45"/>
+<text x="540" y="365" font-family="Arial" font-size="22" fill="#b84c35">A(2, -3)</text>
+<path d="M520 340 L280 140" stroke="#2166aa" stroke-width="6" stroke-dasharray="12 8"/>
+<path d="M280 140 L295 145 L286 158 Z" fill="#2166aa"/>
+<circle cx="280" cy="140" r="11" fill="#2e9b65"/>
+<text x="300" y="128" font-family="Arial" font-size="22" fill="#237b50">A'(-2, 2)</text>
+<text x="400" y="470" text-anchor="middle" font-family="Arial" font-size="20" fill="#52677f">Ilustrasi perpindahan titik pada bidang koordinat</text>
+</svg>

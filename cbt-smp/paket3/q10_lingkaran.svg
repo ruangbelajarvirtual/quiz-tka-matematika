@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+<rect width="800" height="420" rx="28" fill="#f3f7fd"/>
+<text x="400" y="55" text-anchor="middle" font-family="Arial" font-size="30" font-weight="bold" fill="#173b67">KELILING LINGKARAN</text>
+<circle cx="400" cy="220" r="125" fill="#dcecff" stroke="#2166aa" stroke-width="8"/>
+<path d="M400 220 L525 220" stroke="#e16a45" stroke-width="7"/>
+<circle cx="400" cy="220" r="8" fill="#173b67"/>
+<text x="462" y="205" font-family="Arial" font-size="26" font-weight="bold" fill="#b84c35">r = 7 cm</text>
+<text x="400" y="390" text-anchor="middle" font-family="Arial" font-size="22" fill="#52677f">Gunakan π = 22/7</text>
+</svg>

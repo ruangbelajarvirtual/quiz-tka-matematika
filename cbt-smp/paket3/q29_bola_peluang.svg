@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+<rect width="800" height="420" rx="28" fill="#f3f7fd"/>
+<text x="400" y="55" text-anchor="middle" font-family="Arial" font-size="30" font-weight="bold" fill="#173b67">PENGAMBILAN BOLA SECARA ACAK</text>
+<rect x="145" y="105" width="510" height="210" rx="28" fill="#fff" stroke="#b9cde2" stroke-width="5"/>
+<g fill="#e65345">
+<circle cx="235" cy="165" r="27"/><circle cx="315" cy="165" r="27"/><circle cx="395" cy="165" r="27"/><circle cx="475" cy="165" r="27"/><circle cx="555" cy="165" r="27"/>
+</g>
+<g fill="#2875bd">
+<circle cx="275" cy="255" r="27"/><circle cx="355" cy="255" r="27"/><circle cx="435" cy="255" r="27"/>
+</g>
+<g fill="#f0bd2f">
+<circle cx="515" cy="255" r="27"/><circle cx="595" cy="255" r="27"/>
+</g>
+<text x="400" y="365" text-anchor="middle" font-family="Arial" font-size="22" fill="#52677f">5 bola merah • 3 bola biru • 2 bola kuning</text>
+</svg>

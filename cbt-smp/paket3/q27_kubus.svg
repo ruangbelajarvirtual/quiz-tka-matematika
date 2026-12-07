@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440">
+<rect width="800" height="440" rx="28" fill="#f3f7fd"/>
+<text x="400" y="55" text-anchor="middle" font-family="Arial" font-size="30" font-weight="bold" fill="#173b67">KUBUS DENGAN RUSUK 4 cm</text>
+<path d="M270 160 L480 160 L590 245 L380 245 Z M270 160 L270 340 L380 420 L380 245 M380 245 L590 245 L590 420 L380 420 M480 160 L480 340 L590 420 M270 340 L480 340 L590 420" fill="#dcecff" stroke="#2166aa" stroke-width="6"/>
+<path d="M270 160 L480 160 L480 340 L270 340 Z" fill="#c6def8" fill-opacity=".6" stroke="#2166aa" stroke-width="5"/>
+<text x="365" y="140" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#b84c35">4 cm</text>
+<text x="620" y="300" font-family="Arial" font-size="22" fill="#52677f">Rusuk = 4 cm</text>
+</svg>
