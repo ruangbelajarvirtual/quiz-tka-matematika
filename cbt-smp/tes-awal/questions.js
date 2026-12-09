@@ -85,7 +85,6 @@ window.questions = [
 {
   type: "PG",
   question: "9. Sebuah tangga sepanjang 13 meter disandarkan pada dinding. Kaki tangga berada 5 meter dari dinding. Tinggi ujung tangga dari permukaan tanah adalah ....",
-  image: "q09_tangga.svg",
   options: [
     "8 meter",
     "9 meter",
@@ -112,7 +111,6 @@ window.questions = [
   {
     type: "PG",
     question: "11. Titik P memiliki koordinat (−3, 5). Titik tersebut dicerminkan terhadap sumbu Y, kemudian ditranslasikan oleh (2, −4). Koordinat bayangan akhirnya adalah ....",
-    image: "q11_transformasi.svg",
     options: ["(−5, 1)", "(−1, 1)", "(5, 1)", "(5, −1)"],
     answer: 2,
     explanation: "Pencerminan terhadap sumbu Y mengubah (−3, 5) menjadi (3, 5). Kemudian ditranslasikan (2, −4): (3 + 2, 5 − 4) = (5, 1)."
