@@ -37,7 +37,10 @@ sup{font-size:.72em;line-height:0;vertical-align:super}
 <body>
 <header class="header">
   <div class="brand"><div class="logo">🎓</div><div><h1>RUANG BELAJAR VIRTUAL</h1><p>TRYOUT TKA MATEMATIKA SMP 2027</p></div></div>
-  <div class="user">Peserta: Siswa TKA<br><small>Member Eksklusif</small></div>
+ <div class="user">
+  <span id="displayName">Peserta: Siswa TKA</span><br>
+  <small id="displaySchool">Member Eksklusif</small>
+</div>
 </header>
 <div id="identityScreen" style="max-width:600px;margin:45px auto;padding:30px;background:white;border-radius:18px;box-shadow:0 12px 35px rgba(20,50,80,.16)">   <h2 style="text-align:center;color:#1757b8">IDENTITAS PESERTA</h2>   <p style="text-align:center">TRYOUT TKA MATEMATIKA SMP TAHUN 2027</p>    <label><b>Nama Lengkap</b></label>   <input id="studentName" type="text" placeholder="Masukkan nama lengkap" style="width:100%;padding:14px;margin:9px 0 20px;border:1px solid #ccd5df;border-radius:9px;font-size:16px">    <label><b>Asal Sekolah</b></label>   <input id="studentSchool" type="text" placeholder="Masukkan asal sekolah" style="width:100%;padding:14px;margin:9px 0 22px;border:1px solid #ccd5df;border-radius:9px;font-size:16px">    <button onclick="startExam()" style="width:100%;padding:15px;background:#1757b8;color:white;border:0;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer">     MULAI TES   </button> </div>  <div class="app" id="examApp" style="display:none"><div class="exam">
   <div class="top">
@@ -252,7 +255,9 @@ function startExam(){
     name: name,
     school: school
   };
-
+  
+document.getElementById("displayName").textContent = "Peserta: " + name;
+  
   document.getElementById("identityScreen").style.display = "none";
   document.getElementById("examApp").style.display = "block";
 
