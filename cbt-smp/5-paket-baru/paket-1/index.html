@@ -38,6 +38,12 @@ sup{font-size:.72em;line-height:0;vertical-align:super}
     margin: 15mm;
   }
 
+  html, body {
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+
   body * {
     visibility: hidden !important;
   }
@@ -52,26 +58,32 @@ sup{font-size:.72em;line-height:0;vertical-align:super}
     display: block !important;
     width: 100% !important;
     height: auto !important;
+    padding: 0 !important;
     background: white !important;
+  }
+
+  .modal-card {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    height: auto !important;
     overflow: visible !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .modal-header {
+    display: none !important;
   }
 
   #modalBody {
     position: static !important;
-    top: auto !important;
-    left: auto !important;
     width: 100% !important;
-    max-height: none !important;
     height: auto !important;
+    max-height: none !important;
     overflow: visible !important;
-    background: white !important;
-    color: black !important;
     padding: 0 !important;
-  }
-
-  #modalBody * {
-    visibility: visible !important;
-    box-sizing: border-box !important;
   }
 
   .report-actions {
@@ -82,8 +94,6 @@ sup{font-size:.72em;line-height:0;vertical-align:super}
     break-inside: avoid;
     page-break-inside: avoid;
   }
-}
-
 }
 </style>
 </head>
