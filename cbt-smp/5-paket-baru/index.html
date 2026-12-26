@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard TKA SMP | Ruang Belajar Virtual</title>
+<style>
+:root {
+  --purple:#6427a5;
+  --purple2:#864bc0;
+  --light:#f5f1fb;
+  --dark:#252238;
+  --muted:#77758a;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f6f7fb;
+  color:var(--dark);
+}
+header{
+  background:linear-gradient(110deg,#482078,#8042b9);
+  color:white;
+  padding:22px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  background:white;color:var(--purple);
+  width:43px;height:43px;border-radius:12px;
+  display:grid;place-items:center;
+  font-weight:bold;font-size:20px;
+}
+header h1{font-size:19px;margin:0}
+header p{font-size:12px;margin:5px 0 0;opacity:.85}
+.user{font-size:13px;text-align:right}
+.container{max-width:1150px;margin:auto;padding:28px 20px}
+.welcome{
+  background:linear-gradient(110deg,#eee4fa,#fff);
+  padding:25px;border-radius:17px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+}
+.welcome h2{margin:0 0 8px;font-size:23px}
+.welcome p{margin:0;color:var(--muted);font-size:14px}
+.tag{
+  background:#e4d3f7;color:#5c2693;
+  padding:9px 14px;border-radius:20px;
+  font-size:12px;font-weight:bold;
+}
+.section-title{margin:30px 0 15px;font-size:18px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.card{
+  background:white;border-radius:15px;
+  padding:19px;border:1px solid #eee;
+  box-shadow:0 3px 12px #27204408;
+}
+.stat-icon{
+  width:42px;height:42px;border-radius:12px;
+  display:grid;place-items:center;
+  background:#eee4fa;font-size:21px;
+}
+.card h3{font-size:15px;margin:14px 0 6px}
+.card p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.number{font-size:24px;font-weight:bold;color:var(--purple)}
+.learning-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+.learning-card{
+  background:white;padding:21px;
+  border-radius:15px;border:1px solid #eee;
+  display:flex;align-items:center;gap:16px;
+}
+.learning-card h3{font-size:16px;margin:0 0 6px}
+.learning-card p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.button{
+  display:inline-block;
+  background:var(--purple);color:white;
+  padding:9px 15px;border-radius:8px;
+  text-decoration:none;font-size:12px;
+  font-weight:bold;border:0;cursor:pointer;
+}
+.button:hover{background:#492078}
+.button.secondary{background:#eee5f8;color:var(--purple)}
+.exam-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:12px;
+}
+.exam{
+  background:white;padding:17px 10px;
+  text-align:center;border-radius:13px;
+  border:1px solid #eee;
+}
+.exam .icon{font-size:25px}
+.exam h3{font-size:14px;margin:10px 0 5px}
+.exam p{font-size:11px;color:var(--muted);margin:0 0 12px}
+.progress-box{
+  background:white;border-radius:15px;
+  padding:22px;border:1px solid #eee;
+}
+.progress-row{
+  display:flex;justify-content:space-between;
+  font-size:13px;margin:16px 0 8px;
+}
+.bar{
+  height:9px;background:#eeeaf3;
+  border-radius:10px;overflow:hidden;
+}
+.bar span{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,#6427a5,#a77bd0);
+  border-radius:10px;
+}
+.notice{
+  background:#fff8e9;border-radius:12px;
+  padding:15px;margin-top:18px;
+  color:#80602b;font-size:12px;line-height:1.6;
+}
+footer{
+  text-align:center;padding:25px;
+  color:#898697;font-size:12px;
+}
+@media(max-width:750px){
+  header{padding:17px 20px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .exam-grid{grid-template-columns:repeat(2,1fr)}
+  .learning-grid{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .user{font-size:11px}
+  .welcome h2{font-size:19px}
+  .container{padding:20px 13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">RBV</div>
+    <div>
+      <h1>RUANG BELAJAR VIRTUAL</h1>
+      <p>TRYOUT TKA MATEMATIKA SMP 2027</p>
+    </div>
+  </div>
+  <div class="user">
+    <strong id="headerName">Peserta TKA</strong><br>
+    Member Eksklusif
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <div>
+      <h2>Halo, <span id="welcomeName">Siswa</span>! 👋</h2>
+      <p>Selamat datang di ruang belajar persiapan TKA Matematika SMP.</p>
+    </div>
+    <div class="tag">🎓 MEMBER RBV</div>
+  </section>
+
+  <h2 class="section-title">📊 Ringkasan Pembelajaran</h2>
+  <section class="grid">
+    <div class="card">
+      <div class="stat-icon">📚</div>
+      <h3>Video Materi</h3>
+      <div class="number">—</div>
+      <p>Materi pembelajaran tersedia</p>
+    </div>
+    <div class="card">
+      <div class="stat-icon">📖</div>
+      <h3>Buku Digital</h3>
+      <div class="number">—</div>
+      <p>Materi dan contoh soal</p>
+    </div>
+    <div class="card">
+      <div class="stat-icon">💻</div>
+      <h3>Paket TRYOUT</h3>
+      <div class="number">5</div>
+      <p>Simulasi berbasis CBT</p>
+    </div>
+    <div class="card">
+      <div class="stat-icon">📈</div>
+      <h3>Analisis Hasil</h3>
+      <div class="number">—</div>
+      <p>Evaluasi kemampuan siswa</p>
+    </div>
+  </section>
+
+  <h2 class="section-title">🎯 Fasilitas Belajar</h2>
+  <section class="learning-grid">
+
+    <div class="learning-card">
+      <div class="stat-icon">🎬</div>
+      <div>
+        <h3>Video Pembelajaran</h3>
+        <p>Belajar Matematika melalui penjelasan video.</p>
+        <a class="button secondary" href="#video">Buka Video</a>
+      </div>
+    </div>
+
+    <div class="learning-card">
+      <div class="stat-icon">📘</div>
+      <div>
+        <h3>Buku Digital TKA</h3>
+        <p>Ringkasan materi, contoh soal, dan pembahasan.</p>
+        <a class="button secondary" href="#buku">Buka Buku</a>
+      </div>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">💻 TRYOUT CBT MATEMATIKA SMP</h2>
+  <section class="exam-grid">
+
+    <div class="exam">
+      <div class="icon">📝</div>
+      <h3>Paket 1</h3>
+      <p>Simulasi TKA</p>
+      <a class="button" href="paket-1/">Mulai</a>
+    </div>
+
+    <div class="exam">
+      <div class="icon">📝</div>
+      <h3>Paket 2</h3>
+      <p>Simulasi TKA</p>
+      <button class="button secondary" disabled>Segera</button>
+    </div>
+
+    <div class="exam">
+      <div class="icon">📝</div>
+      <h3>Paket 3</h3>
+      <p>Simulasi TKA</p>
+      <button class="button secondary" disabled>Segera</button>
+    </div>
+
+    <div class="exam">
+      <div class="icon">📝</div>
+      <h3>Paket 4</h3>
+      <p>Simulasi TKA</p>
+      <button class="button secondary" disabled>Segera</button>
+    </div>
+
+    <div class="exam">
+      <div class="icon">📝</div>
+      <h3>Paket 5</h3>
+      <p>Simulasi TKA</p>
+      <button class="button secondary" disabled>Segera</button>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">📈 Perkembangan Belajar</h2>
+  <section class="progress-box">
+    <h3>Progres Pembelajaran</h3>
+    <p style="font-size:12px;color:#777">
+      Ringkasan aktivitas belajar akan ditampilkan di sini.
+    </p>
+    <div class="progress-row">
+      <span>Video dipelajari</span><strong>Belum terhubung</strong>
+    </div>
+    <div class="bar"><span></span></div>
+    <div class="progress-row">
+      <span>TRYOUT diselesaikan</span><strong>Belum terhubung</strong>
+    </div>
+    <div class="bar"><span></span></div>
+
+    <div class="notice">
+      💡 <strong>Tips Belajar:</strong> Pelajari materi melalui video
+      dan buku digital, kemudian kerjakan TRYOUT untuk mengukur
+      kemampuan Matematika kamu.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2027 Ruang Belajar Virtual · Belajar, Berlatih, Berprestasi.
+</footer>
+
+<script>
+const name = localStorage.getItem("rbv_student_name") || "Siswa";
+document.getElementById("welcomeName").textContent = name;
+document.getElementById("headerName").textContent = name;
+</script>
+
+</body>
+</html>
