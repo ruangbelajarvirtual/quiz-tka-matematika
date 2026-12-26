@@ -1,0 +1,9 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+<rect width="600" height="300" rx="16" fill="#f4f8ff"/>
+<text x="300" y="35" font-size="22" text-anchor="middle" font-weight="bold" fill="#174a80">LAHAN PERSEGI PANJANG</text>
+<rect x="160" y="75" width="280" height="150" rx="4" fill="#86c98a" stroke="#26733c" stroke-width="4"/>
+<path d="M160 245 H440 M150 75 V225" stroke="#475569" stroke-width="2"/>
+<text x="300" y="265" font-size="20" text-anchor="middle" fill="#174a80">Keliling = 48 meter</text>
+<text x="300" y="160" font-size="22" text-anchor="middle" fill="#155e2c" font-weight="bold">Luas maksimum?</text>
+</svg>

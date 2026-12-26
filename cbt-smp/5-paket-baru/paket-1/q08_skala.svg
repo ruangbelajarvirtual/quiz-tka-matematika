@@ -1,0 +1,12 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="230" viewBox="0 0 600 230">
+<rect width="600" height="230" fill="#f4f8ff" rx="16"/>
+<text x="300" y="35" font-size="21" text-anchor="middle" font-weight="bold" fill="#174a80">ILUSTRASI SKALA PETA</text>
+<circle cx="130" cy="110" r="23" fill="#2878c8"/>
+<circle cx="470" cy="110" r="23" fill="#e5a326"/>
+<path d="M153 110 H447" stroke="#34495e" stroke-width="4" stroke-dasharray="10 8"/>
+<text x="130" y="155" font-size="17" text-anchor="middle" fill="#26384a">Kota A</text>
+<text x="470" y="155" font-size="17" text-anchor="middle" fill="#26384a">Kota B</text>
+<text x="300" y="90" font-size="18" text-anchor="middle" fill="#174a80">8 cm pada peta</text>
+<text x="300" y="195" font-size="17" text-anchor="middle" fill="#26384a">Jarak sebenarnya = 24 km</text>
+</svg>

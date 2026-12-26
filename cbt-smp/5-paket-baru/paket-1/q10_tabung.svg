@@ -1,0 +1,11 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="350" viewBox="0 0 500 350">
+<rect width="500" height="350" rx="16" fill="#f4f8ff"/>
+<text x="250" y="35" font-size="22" text-anchor="middle" font-weight="bold" fill="#174a80">TABUNG BERISI AIR</text>
+<ellipse cx="250" cy="90" rx="85" ry="23" fill="#dbeafe" stroke="#174a80" stroke-width="3"/>
+<path d="M165 90 V270 C165 300 335 300 335 270 V90" fill="none" stroke="#174a80" stroke-width="4"/>
+<path d="M168 135 V270 C168 292 332 292 332 270 V135 Z" fill="#60a5fa" opacity=".75"/>
+<ellipse cx="250" cy="135" rx="82" ry="20" fill="#60a5fa" stroke="#2563eb" stroke-width="2"/>
+<text x="250" y="190" font-size="25" text-anchor="middle" fill="#ffffff" font-weight="bold">75%</text>
+<text x="250" y="325" font-size="17" text-anchor="middle" fill="#174a80">r = 7 cm | tinggi = 20 cm</text>
+</svg>

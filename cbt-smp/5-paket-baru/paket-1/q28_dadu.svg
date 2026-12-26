@@ -1,0 +1,16 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="280" viewBox="0 0 600 280">
+<rect width="600" height="280" rx="16" fill="#f4f8ff"/>
+<text x="300" y="35" font-size="22" text-anchor="middle" font-weight="bold" fill="#174a80">PELEMPARAN DUA DADU</text>
+<g fill="#fff" stroke="#174a80" stroke-width="4">
+<rect x="130" y="75" width="130" height="130" rx="18"/>
+<rect x="340" y="75" width="130" height="130" rx="18"/>
+</g>
+<g fill="#dc2626">
+<circle cx="165" cy="110" r="9"/><circle cx="225" cy="170" r="9"/>
+<circle cx="375" cy="110" r="9"/><circle cx="435" cy="110" r="9"/>
+<circle cx="405" cy="140" r="9"/><circle cx="375" cy="170" r="9"/><circle cx="435" cy="170" r="9"/>
+</g>
+<text x="195" y="240" font-size="18" text-anchor="middle" fill="#174a80">Dadu pertama</text>
+<text x="405" y="240" font-size="18" text-anchor="middle" fill="#174a80">Dadu kedua</text>
+</svg>
