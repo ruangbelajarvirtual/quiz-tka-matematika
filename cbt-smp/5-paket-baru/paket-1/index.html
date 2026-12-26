@@ -31,7 +31,34 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);backgroun
 @media(max-width:1050px){.layout{grid-template-columns:1fr}.palette{border-left:0;border-top:1px solid #e0e6ed}.question-wrap{grid-template-columns:minmax(300px,1fr) minmax(380px,1fr)}}
 @media(max-width:800px){.question-wrap{grid-template-columns:1fr}.visual{border-right:0;border-bottom:1px solid #e0e6ed;padding:0 0 22px}.image-box img{max-height:300px}}
 @media(max-width:650px){.header{padding:12px 18px}.brand h1{font-size:17px}.user{display:none}.top{padding:18px;display:block}.top h2{font-size:18px}.top-actions{justify-content:flex-start;margin-top:14px}.subject{text-align:left}.main{padding:18px}.question-text{font-size:19px}.nav-bottom{padding:16px;flex-wrap:wrap}.nav-btn{padding:13px 15px;font-size:14px;flex:1}.palette{padding:18px}.progress-area{padding:0 18px 18px}}
-sup{font-size:.72em;line-height:0;vertical-align:super}
+sup{font-size:.72em;line-height:0;vertical-align:super}@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #modalBody,
+  #modalBody * {
+    visibility: visible !important;
+  }
+
+  #modalBody {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  .report-actions {
+    display: none !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -236,6 +263,14 @@ function finishExam(auto=false){
         </div>
       `).join("")}
     </div>
+    <div class="report-actions" style="display:flex;gap:12px;justify-content:center;margin:25px 0;padding:15px;">
+  <button onclick="window.print()" style="background:#1757b8;color:white;padding:12px 22px;border:0;border-radius:8px;cursor:pointer;">
+    🖨 CETAK LAPORAN
+  </button>
+  <button onclick="window.print()" style="background:#16834a;color:white;padding:12px 22px;border:0;border-radius:8px;cursor:pointer;">
+    📄 SIMPAN PDF
+  </button>
+</div>
   `;
 
   document.getElementById("modal").classList.add("show");
