@@ -1,16 +1,13 @@
-
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="280" viewBox="0 0 600 280">
-<rect width="600" height="280" rx="16" fill="#f4f8ff"/>
-<text x="300" y="35" font-size="22" text-anchor="middle" font-weight="bold" fill="#174a80">PELEMPARAN DUA DADU</text>
-<g fill="#fff" stroke="#174a80" stroke-width="4">
-<rect x="130" y="75" width="130" height="130" rx="18"/>
-<rect x="340" y="75" width="130" height="130" rx="18"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360">
+<rect width="760" height="360" rx="22" fill="#f3f7fc"/>
+<text x="380" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#26384a">Dua buah dadu</text>
+<g transform="translate(190 95)">
+<rect width="150" height="150" rx="22" fill="#fff" stroke="#1757b8" stroke-width="7"/>
+<g fill="#1757b8"><circle cx="38" cy="38" r="12"/><circle cx="112" cy="38" r="12"/><circle cx="75" cy="75" r="12"/><circle cx="38" cy="112" r="12"/><circle cx="112" cy="112" r="12"/></g>
 </g>
-<g fill="#dc2626">
-<circle cx="165" cy="110" r="9"/><circle cx="225" cy="170" r="9"/>
-<circle cx="375" cy="110" r="9"/><circle cx="435" cy="110" r="9"/>
-<circle cx="405" cy="140" r="9"/><circle cx="375" cy="170" r="9"/><circle cx="435" cy="170" r="9"/>
+<g transform="translate(420 95)">
+<rect width="150" height="150" rx="22" fill="#fff" stroke="#1757b8" stroke-width="7"/>
+<g fill="#1757b8"><circle cx="38" cy="38" r="12"/><circle cx="112" cy="38" r="12"/><circle cx="38" cy="112" r="12"/><circle cx="112" cy="112" r="12"/></g>
 </g>
-<text x="195" y="240" font-size="18" text-anchor="middle" fill="#174a80">Dadu pertama</text>
-<text x="405" y="240" font-size="18" text-anchor="middle" fill="#174a80">Dadu kedua</text>
+<text x="380" y="300" text-anchor="middle" font-family="Arial" font-size="23" fill="#526579">Setiap dadu memiliki enam sisi bernomor 1 sampai 6</text>
 </svg>

@@ -1,11 +1,11 @@
-
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="350" viewBox="0 0 500 350">
-<rect width="500" height="350" rx="16" fill="#f4f8ff"/>
-<text x="250" y="35" font-size="22" text-anchor="middle" font-weight="bold" fill="#174a80">TABUNG BERISI AIR</text>
-<ellipse cx="250" cy="90" rx="85" ry="23" fill="#dbeafe" stroke="#174a80" stroke-width="3"/>
-<path d="M165 90 V270 C165 300 335 300 335 270 V90" fill="none" stroke="#174a80" stroke-width="4"/>
-<path d="M168 135 V270 C168 292 332 292 332 270 V135 Z" fill="#60a5fa" opacity=".75"/>
-<ellipse cx="250" cy="135" rx="82" ry="20" fill="#60a5fa" stroke="#2563eb" stroke-width="2"/>
-<text x="250" y="190" font-size="25" text-anchor="middle" fill="#ffffff" font-weight="bold">75%</text>
-<text x="250" y="325" font-size="17" text-anchor="middle" fill="#174a80">r = 7 cm | tinggi = 20 cm</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="520" viewBox="0 0 600 520">
+<rect width="600" height="520" rx="22" fill="#f3f7fc"/>
+<text x="300" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#26384a">Tabung berisi air 75%</text>
+<ellipse cx="300" cy="125" rx="115" ry="32" fill="#e8f1fa" stroke="#26384a" stroke-width="5"/>
+<path d="M185 125 V390 C185 410 236 430 300 430 C364 430 415 410 415 390 V125" fill="#fff" stroke="#26384a" stroke-width="5"/>
+<path d="M190 190 V390 C190 407 239 425 300 425 C361 425 410 407 410 390 V190 Z" fill="#75c9ef" opacity=".9"/>
+<ellipse cx="300" cy="190" rx="110" ry="29" fill="#9bdcf6" stroke="#2587b5" stroke-width="3"/>
+<path d="M430 190 H465 M430 390 H465 M455 190 V390" stroke="#e09b18" stroke-width="4"/>
+<text x="480" y="295" font-family="Arial" font-size="24" fill="#26384a">75%</text>
+<text x="300" y="485" text-anchor="middle" font-family="Arial" font-size="22" fill="#526579">Ilustrasi tabung dan tinggi air</text>
 </svg>

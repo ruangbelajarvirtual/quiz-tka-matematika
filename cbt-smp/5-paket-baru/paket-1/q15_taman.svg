@@ -1,9 +1,10 @@
-
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
-<rect width="600" height="300" rx="16" fill="#f4f8ff"/>
-<text x="300" y="35" font-size="22" text-anchor="middle" font-weight="bold" fill="#174a80">LAHAN PERSEGI PANJANG</text>
-<rect x="160" y="75" width="280" height="150" rx="4" fill="#86c98a" stroke="#26733c" stroke-width="4"/>
-<path d="M160 245 H440 M150 75 V225" stroke="#475569" stroke-width="2"/>
-<text x="300" y="265" font-size="20" text-anchor="middle" fill="#174a80">Keliling = 48 meter</text>
-<text x="300" y="160" font-size="22" text-anchor="middle" fill="#155e2c" font-weight="bold">Luas maksimum?</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">
+<rect width="760" height="420" rx="22" fill="#f3f7fc"/>
+<text x="380" y="48" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#26384a">Taman berbentuk persegi panjang</text>
+<rect x="175" y="105" width="410" height="220" rx="8" fill="#b9dfaa" stroke="#357a43" stroke-width="6"/>
+<path d="M175 350 H585" stroke="#e09b18" stroke-width="4"/>
+<text x="380" y="385" text-anchor="middle" font-family="Arial" font-size="24" fill="#26384a">Panjang + lebar = 24 m</text>
+<path d="M145 105 V325 M135 105 H155 M135 325 H155" stroke="#e09b18" stroke-width="4"/>
+<text x="115" y="220" text-anchor="middle" font-family="Arial" font-size="22" fill="#26384a" transform="rotate(-90 115 220)">Lebar</text>
+<text x="380" y="225" text-anchor="middle" font-family="Arial" font-size="25" fill="#285c35">Luas maksimum</text>
 </svg>

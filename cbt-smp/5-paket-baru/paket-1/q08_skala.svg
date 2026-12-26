@@ -1,12 +1,10 @@
-
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="230" viewBox="0 0 600 230">
-<rect width="600" height="230" fill="#f4f8ff" rx="16"/>
-<text x="300" y="35" font-size="21" text-anchor="middle" font-weight="bold" fill="#174a80">ILUSTRASI SKALA PETA</text>
-<circle cx="130" cy="110" r="23" fill="#2878c8"/>
-<circle cx="470" cy="110" r="23" fill="#e5a326"/>
-<path d="M153 110 H447" stroke="#34495e" stroke-width="4" stroke-dasharray="10 8"/>
-<text x="130" y="155" font-size="17" text-anchor="middle" fill="#26384a">Kota A</text>
-<text x="470" y="155" font-size="17" text-anchor="middle" fill="#26384a">Kota B</text>
-<text x="300" y="90" font-size="18" text-anchor="middle" fill="#174a80">8 cm pada peta</text>
-<text x="300" y="195" font-size="17" text-anchor="middle" fill="#26384a">Jarak sebenarnya = 24 km</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+<rect width="900" height="300" rx="22" fill="#f3f7fc"/>
+<path d="M80 205 C180 80 290 245 400 125 S620 65 820 175" fill="none" stroke="#9ab6d3" stroke-width="8" stroke-dasharray="14 12"/>
+<circle cx="160" cy="157" r="20" fill="#1757b8"/><circle cx="720" cy="145" r="20" fill="#1757b8"/>
+<text x="160" y="115" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#26384a">Kota A</text>
+<text x="720" y="105" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#26384a">Kota B</text>
+<path d="M160 235 V255 M720 235 V255 M160 245 H720" stroke="#e09b18" stroke-width="4"/>
+<text x="440" y="282" text-anchor="middle" font-family="Arial" font-size="25" fill="#26384a">Jarak pada peta = 8 cm</text>
+<text x="450" y="45" text-anchor="middle" font-family="Arial" font-size="22" fill="#526579">Ilustrasi peta (tidak menurut skala gambar)</text>
 </svg>
