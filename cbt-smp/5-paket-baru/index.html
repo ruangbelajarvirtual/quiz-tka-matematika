@@ -284,7 +284,42 @@ footer{
       kemampuan Matematika kamu.
     </div>
   </section>
+  <!-- ANALISIS HASIL TRYOUT RBV -->
+  <h2 class="section-title">📊 Analisis Hasil TRYOUT</h2>
 
+  <section class="progress-box">
+    <h3>Ringkasan Nilai TRYOUT</h3>
+    <p style="font-size:12px;color:#777">
+      Perkembangan hasil latihan Matematika kamu.
+    </p>
+
+    <div class="grid" style="margin-top:18px">
+      <div class="card">
+        <h3>Rata-rata Nilai</h3>
+        <div class="number" id="averageScore">—</div>
+      </div>
+
+      <div class="card">
+        <h3>TRYOUT Selesai</h3>
+        <div class="number" id="completedCount">0/5</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:25px">Grafik Nilai TRYOUT</h3>
+    <div id="scoreChart" style="display:flex;align-items:end;gap:14px;height:190px;padding:15px 5px;border-bottom:1px solid #ddd">
+      <p style="font-size:12px;color:#777">Memuat data TRYOUT...</p>
+    </div>
+
+    <h3 style="margin-top:25px">Analisis Empat Elemen TKA</h3>
+    <div id="elementAnalysis">
+      <p style="font-size:12px;color:#777">Data analisis akan ditampilkan di sini.</p>
+    </div>
+
+    <div class="notice" id="learningRecommendation">
+      💡 Rekomendasi belajar akan muncul setelah hasil TRYOUT tersedia.
+    </div>
+  </section>
+  <!-- AKHIR ANALISIS HASIL TRYOUT -->
 </main>
 
 <footer>
@@ -323,13 +358,132 @@ async function checkDashboardLogin() {
 
     document.getElementById("welcomeName").textContent = name;
     document.getElementById("headerName").textContent = name;
+    await loadTryoutResults(user.id);
 
   } catch (error) {
     console.error("Pemeriksaan login gagal:", error);
     window.location.replace("../../rbv-login/");
   }
 }
+// ==========================================
+// AMBIL DAN TAMPILKAN HASIL TRYOUT SISWA
+// ==========================================
 
+async function loadTryoutResults(userId) {
+  const scoreChart = document.getElementById("scoreChart");
+  const elementAnalysis = document.getElementById("elementAnalysis");
+  const recommendation = document.getElementById("learningRecommendation");
+
+  try {
+    const { data: results, error } = await client
+      .from("tryout_results")
+      .select("score, correct_count, total_questions, duration_seconds, completed_at, package_id, element_breakdown")
+      .eq("user_id", userId)
+      .order("completed_at", { ascending: true });
+
+    if (error) throw error;
+
+    if (!results || results.length === 0) {
+      scoreChart.innerHTML = "<p>Belum ada hasil TRYOUT. Silakan kerjakan Paket 1.</p>";
+      elementAnalysis.innerHTML = "<p>Analisis kemampuan akan muncul setelah TRYOUT selesai.</p>";
+      recommendation.textContent = "💡 Selesaikan TRYOUT pertama untuk mendapatkan rekomendasi belajar.";
+      return;
+    }
+
+    // Grafik nilai TRYOUT
+    const chartResults = results.slice(-5);
+    const maxScore = 100;
+
+    scoreChart.innerHTML = chartResults.map((item, index) => {
+      const height = Math.max(5, Math.min(100, Number(item.score) || 0));
+
+      return `
+        <div style="
+          flex:1;
+          display:flex;
+          flex-direction:column;
+          align-items:center;
+          justify-content:flex-end;
+          height:160px;
+          gap:6px;
+        ">
+          <strong style="font-size:12px;color:#6427a5">
+            ${Number(item.score).toFixed(0)}
+          </strong>
+          <div style="
+            width:65%;
+            height:${height * 1.2}px;
+            max-height:120px;
+            background:linear-gradient(180deg,#a77bd0,#6427a5);
+            border-radius:7px 7px 0 0;
+          "></div>
+          <span style="font-size:11px;color:#555">
+            Tryout ${index + 1}
+          </span>
+        </div>
+      `;
+    }).join("");
+
+    // Analisis empat elemen berdasarkan hasil terakhir
+    const latest = results[results.length - 1];
+    const elements = latest.element_breakdown || [];
+
+    if (elements.length > 0) {
+      elementAnalysis.innerHTML = elements.map(item => {
+        const pct = Math.max(0, Math.min(100, Number(item.pct) || 0));
+
+        return `
+          <div style="margin-bottom:15px">
+            <div style="
+              display:flex;
+              justify-content:space-between;
+              font-size:13px;
+              margin-bottom:6px;
+            ">
+              <strong>${item.name}</strong>
+              <strong>${pct}%</strong>
+            </div>
+            <div style="
+              height:10px;
+              background:#eeeaf3;
+              border-radius:10px;
+              overflow:hidden;
+            ">
+              <div style="
+                width:${pct}%;
+                height:100%;
+                background:#864bc0;
+                border-radius:10px;
+              "></div>
+            </div>
+            <small style="color:#777">
+              Benar ${item.correct} dari ${item.total} soal
+            </small>
+          </div>
+        `;
+      }).join("");
+    } else {
+      elementAnalysis.innerHTML = "<p>Data analisis elemen belum tersedia.</p>";
+    }
+
+    // Rekomendasi belajar otomatis
+    const weakElements = elements.filter(item => Number(item.pct) < 70);
+
+    if (weakElements.length > 0) {
+      recommendation.innerHTML =
+        "💡 <strong>Rekomendasi belajar:</strong> Perkuat materi " +
+        weakElements.map(item => item.name).join(", ") +
+        " melalui video dan buku digital, kemudian ulangi TRYOUT.";
+    } else {
+      recommendation.innerHTML =
+        "🎉 <strong>Bagus!</strong> Pertahankan kemampuan belajar dan lanjutkan TRYOUT berikutnya.";
+    }
+
+  } catch (error) {
+    console.error("Gagal mengambil hasil TRYOUT:", error);
+    scoreChart.innerHTML = "<p>Data hasil TRYOUT belum dapat dimuat.</p>";
+  }
+}
 checkDashboardLogin();
 </script>
 
