@@ -404,39 +404,66 @@ async function loadTryoutResults(userId) {
     document.getElementById("completedCount").textContent =
       Math.min(completedPackages, 5) + "/5";
 
-     // Grafik nilai TRYOUT
-    const chartResults = results.slice(-5);
-    const maxScore = 100;
+    
+// Grafik nilai TRYOUT: satu batang untuk setiap paket
+const { data: packages, error: packageError } = await client
+  .from("tryout_packages")
+  .select("id, sort_order")
+  .order("sort_order", { ascending: true });
 
-    scoreChart.innerHTML = chartResults.map((item, index) => {
-      const height = Math.max(5, Math.min(100, Number(item.score) || 0));
+if (packageError) throw packageError;
 
-      return `
-        <div style="
-          flex:1;
-          display:flex;
-          flex-direction:column;
-          align-items:center;
-          justify-content:flex-end;
-          height:160px;
-          gap:6px;
-        ">
-          <strong style="font-size:12px;color:#6427a5">
-            ${Number(item.score).toFixed(0)}
-          </strong>
-          <div style="
-            width:65%;
-            height:${height * 1.2}px;
-            max-height:120px;
-            background:linear-gradient(180deg,#a77bd0,#6427a5);
-            border-radius:7px 7px 0 0;
-          "></div>
-          <span style="font-size:11px;color:#555">
-            Tryout ${index + 1}
-          </span>
-        </div>
-      `;
-    }).join("");
+// Ambil percobaan terbaru untuk setiap paket
+const latestScoreByPackage = new Map();
+
+results.forEach(item => {
+  latestScoreByPackage.set(item.package_id, item);
+});
+
+// Siapkan tepat lima paket sesuai urutan
+const chartResults = (packages || []).map(pkg => ({
+  package_id: pkg.id,
+  package_number: pkg.sort_order,
+  score: latestScoreByPackage.has(pkg.id)
+    ? Number(latestScoreByPackage.get(pkg.id).score) || 0
+    : null
+}));
+
+scoreChart.innerHTML = chartResults.map(item => {
+  const hasResult = item.score !== null;
+  const height = hasResult
+    ? Math.max(5, Math.min(100, item.score))
+    : 0;
+
+  return `
+    <div style="
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-end;
+      height:160px;
+      gap:6px;
+    ">
+      <strong style="font-size:12px;color:#6427a5">
+        ${hasResult ? item.score.toFixed(0) : "—"}
+      </strong>
+      <div style="
+        width:65%;
+        height:${height * 1.2}px;
+        max-height:120px;
+        background:${hasResult
+          ? "linear-gradient(180deg,#a77bd0,#6427a5)"
+          : "#e5e1eb"};
+        border-radius:7px 7px 0 0;
+      "></div>
+      <span style="font-size:11px;color:#555">
+        Paket ${item.package_number}
+      </span>
+    </div>
+  `;
+}).join("");
+
 
     // Analisis empat elemen berdasarkan hasil terakhir
     const latest = results[results.length - 1];
