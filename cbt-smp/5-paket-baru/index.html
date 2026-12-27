@@ -389,8 +389,22 @@ async function loadTryoutResults(userId) {
       recommendation.textContent = "💡 Selesaikan TRYOUT pertama untuk mendapatkan rekomendasi belajar.";
       return;
     }
+    // RINGKASAN NILAI DAN JUMLAH TRYOUT
+    const averageScore =
+      results.reduce((sum, item) => sum + Number(item.score || 0), 0)
+      / results.length;
 
-    // Grafik nilai TRYOUT
+    document.getElementById("averageScore").textContent =
+      averageScore.toFixed(1);
+
+    const completedPackages = new Set(
+      results.map(item => item.package_id).filter(Boolean)
+    ).size;
+
+    document.getElementById("completedCount").textContent =
+      Math.min(completedPackages, 5) + "/5";
+
+     // Grafik nilai TRYOUT
     const chartResults = results.slice(-5);
     const maxScore = 100;
 
