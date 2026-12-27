@@ -1,4 +1,3 @@
-
 window.questions = [
   // ==========================================
   // PAKET 1 RBV — MATEMATIKA SMP
@@ -117,13 +116,13 @@ window.questions = [
 
   {
     type: "CATEGORY",
-    question: "16. Sebuah kelompok siswa terdiri atas 40 orang. Sebanyak 24 siswa menyukai Matematika, 20 siswa menyukai IPA, dan 12 siswa menyukai keduanya. Tentukan benar atau salah pernyataan berikut.",
+    question: "16. Dua bus berangkat dari terminal yang sama. Bus A berangkat setiap 12 menit, sedangkan Bus B berangkat setiap 18 menit. Jika keduanya berangkat bersama pada pukul 06.00, tentukan benar atau salah pernyataan berikut.",
     statements: [
-      { text: "Siswa yang menyukai Matematika atau IPA berjumlah 32 orang.", answer: true },
-      { text: "Siswa yang tidak menyukai keduanya berjumlah 8 orang.", answer: true },
-      { text: "Siswa yang hanya menyukai IPA berjumlah 12 orang.", answer: false }
+      { text: "Kedua bus akan berangkat bersama kembali setelah 36 menit.", answer: true },
+      { text: "Kedua bus akan berangkat bersama kembali pada pukul 06.36.", answer: true },
+      { text: "Pada pukul 06.54, kedua bus berangkat bersama.", answer: false }
     ],
-    explanation: "Gabungan = 24 + 20 − 12 = 32. Tidak menyukai keduanya = 40 − 32 = 8. Hanya menyukai IPA = 20 − 12 = 8, bukan 12."
+    explanation: "KPK dari 12 dan 18 adalah 36. Jadi kedua bus berangkat bersama kembali setiap 36 menit, yaitu pukul 06.36. Pukul 06.54 adalah 54 menit setelah pukul 06.00, dan 54 tidak habis dibagi 12."
   },
   {
     type: "CATEGORY",
@@ -137,13 +136,13 @@ window.questions = [
   },
   {
     type: "CATEGORY",
-    question: "18. Diketahui A = {2, 3, 5, 7} dan B = {1, 3, 5, 7, 9}. Tentukan benar atau salah pernyataan berikut.",
+    question: "18. Sebuah segitiga siku-siku memiliki panjang sisi tegak 9 cm dan 12 cm. Tentukan benar atau salah pernyataan berikut.",
     statements: [
-      { text: "Irisan A dan B adalah {3, 5, 7}.", answer: true },
-      { text: "Gabungan A dan B memiliki 7 anggota.", answer: false },
-      { text: "Anggota A yang tidak terdapat di B hanya 2.", answer: true }
+      { text: "Panjang sisi miring segitiga tersebut adalah 15 cm.", answer: true },
+      { text: "Luas segitiga tersebut adalah 54 cm².", answer: true },
+      { text: "Keliling segitiga tersebut adalah 35 cm.", answer: false }
     ],
-    explanation: "A ∩ B = {3, 5, 7}. A ∪ B = {1, 2, 3, 5, 7, 9}, berjumlah 6 anggota. Anggota A yang tidak ada di B adalah {2}."
+    explanation: "Dengan Teorema Pythagoras, sisi miring = √(9² + 12²) = √225 = 15 cm. Luas = ½ × 9 × 12 = 54 cm². Keliling = 9 + 12 + 15 = 36 cm, bukan 35 cm."
   },
   {
     type: "CATEGORY",
@@ -204,15 +203,15 @@ window.questions = [
   },
   {
     type: "MCMA",
-    question: "24. Diketahui A = {2, 3, 5, 7} dan B = {1, 3, 5, 7, 9}. Pilih semua pernyataan yang benar.",
+    question: "24. Perhatikan operasi bilangan berpangkat berikut. Pilih semua pernyataan yang benar.",
     options: [
-      "A ∩ B = {3, 5, 7}.",
-      "A ∪ B = {1, 2, 3, 5, 7, 9}.",
-      "B − A = {1, 9}.",
-      "A − B = {1, 2}."
+      "2³ × 2⁴ = 128.",
+      "3² × 3³ = 243.",
+      "5⁰ = 0.",
+      "10⁻² = 0,01."
     ],
-    answer: [0, 1, 2],
-    explanation: "Irisan adalah {3, 5, 7}; gabungan adalah {1, 2, 3, 5, 7, 9}; B − A = {1, 9}; dan A − B = {2}. Jadi pernyataan keempat salah."
+    answer: [0, 1, 3],
+    explanation: "2³ × 2⁴ = 2⁷ = 128. 3² × 3³ = 3⁵ = 243. Setiap bilangan bukan nol berpangkat nol bernilai 1, sehingga 5⁰ = 1. Selanjutnya 10⁻² = 1/100 = 0,01. Jadi pernyataan yang benar adalah nomor 1, 2, dan 4."
   },
   {
     type: "MCMA",
