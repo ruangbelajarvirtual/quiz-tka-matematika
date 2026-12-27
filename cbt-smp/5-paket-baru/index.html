@@ -291,10 +291,46 @@ footer{
   © 2027 Ruang Belajar Virtual · Belajar, Berlatih, Berprestasi.
 </footer>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const name = localStorage.getItem("rbv_student_name") || "Siswa";
-document.getElementById("welcomeName").textContent = name;
-document.getElementById("headerName").textContent = name;
+const SUPABASE_URL = "https://gfhtpcmgtklmyfbqmapi.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_Wnq_BLYgtYl6bTye0QpdRg_Tb1LsKnF";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function checkDashboardLogin() {
+  try {
+    const { data, error } = await client.auth.getSession();
+
+    if (error || !data.session) {
+      window.location.replace("../../rbv-login/");
+      return;
+    }
+
+    const user = data.session.user;
+
+    const name =
+      user.user_metadata?.full_name ||
+      user.user_metadata?.name ||
+      user.email ||
+      "Siswa";
+
+    document.getElementById("welcomeName").textContent = name;
+    document.getElementById("headerName").textContent = name;
+
+  } catch (error) {
+    console.error("Pemeriksaan login gagal:", error);
+    window.location.replace("../../rbv-login/");
+  }
+}
+
+checkDashboardLogin();
 </script>
 
 </body>
