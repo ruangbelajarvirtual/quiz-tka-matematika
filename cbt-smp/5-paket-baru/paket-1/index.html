@@ -778,6 +778,7 @@ function answerIsCorrect(q, userAnswer) {
    SIMPAN HASIL KE SUPABASE
 ========================================================= */
 
+
 async function saveExamResult() {
   if (resultSaved) return true;
   if (savingResult) return false;
@@ -790,13 +791,42 @@ async function saveExamResult() {
     EXAM_DURATION_SECONDS - timeLeft
   );
 
+  // Analisis hasil berdasarkan empat elemen TKA
+  const categories = [
+    "Bilangan",
+    "Aljabar",
+    "Geometri dan Pengukuran",
+    "Data dan Peluang"
+  ];
+
+  const elementBreakdown = categories.map(name => {
+    const questionIndexes = questions
+      .map((q, i) => q.category === name ? i : -1)
+      .filter(i => i >= 0);
+
+    const correct = questionIndexes.filter(i =>
+      answerIsCorrect(questions[i], answers[i])
+    ).length;
+
+    return {
+      name: name,
+      total: questionIndexes.length,
+      correct: correct,
+      pct: questionIndexes.length
+        ? Math.round(correct / questionIndexes.length * 100)
+        : 0
+    };
+  });
+
+  // Data yang dikirim ke Supabase
   const payload = {
     user_id: currentUser.id,
     package_id: PACKAGE_ID,
     score: finalPercent,
     correct_count: finalScore,
     total_questions: questions.length,
-    duration_seconds: durationSeconds
+    duration_seconds: durationSeconds,
+    element_breakdown: elementBreakdown
   };
 
   try {
@@ -820,6 +850,7 @@ async function saveExamResult() {
     return false;
   }
 }
+
 
 /* =========================================================
    LAPORAN HASIL DAN ANALISIS EMPAT ELEMEN
