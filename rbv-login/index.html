@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Ruang Belajar Virtual</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f3f5fb;
+      color: #202944;
+    }
+
+    .topbar {
+      background: #fff;
+      padding: 15px 7%;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+
+    .logo {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      color: #38217e;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 11px;
+      color: #68738b;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .hero {
+      padding: 65px 7%;
+      min-height: 330px;
+      color: white;
+      background:
+        radial-gradient(circle at 85% 25%, rgba(255,255,255,.18), transparent 22%),
+        linear-gradient(120deg, #21105d, #5132a5 55%, #2479c8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 8px 15px;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 30px;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 4vw, 47px);
+      line-height: 1.2;
+      margin-bottom: 17px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #e7e9ff;
+    }
+
+    .math-art {
+      font-size: 95px;
+      font-weight: 800;
+      color: rgba(255,255,255,.15);
+      text-align: center;
+      min-width: 230px;
+    }
+
+    .content {
+      max-width: 1050px;
+      margin: -35px auto 50px;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .login-card {
+      background: white;
+      max-width: 480px;
+      margin: auto;
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 12px 35px rgba(30,35,80,.12);
+    }
+
+    .login-card h2 {
+      font-size: 25px;
+      margin-bottom: 8px;
+      color: #30206e;
+    }
+
+    .subtitle {
+      color: #778096;
+      font-size: 14px;
+      margin-bottom: 27px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dce1ed;
+      border-radius: 9px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #6844b8;
+      box-shadow: 0 0 0 3px rgba(104,68,184,.1);
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: #542ba1;
+      border: none;
+      border-radius: 9px;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #3e1d83;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #message {
+      margin-top: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 45px 0;
+    }
+
+    .feature {
+      background: white;
+      padding: 23px;
+      border-radius: 13px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(30,35,80,.05);
+    }
+
+    .feature .icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .feature h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #38217e;
+    }
+
+    .feature p {
+      font-size: 13px;
+      color: #778096;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #7b8498;
+      font-size: 12px;
+    }
+
+    @media(max-width: 650px) {
+      .hero {
+        padding: 45px 7%;
+      }
+
+      .math-art {
+        display: none;
+      }
+
+      .login-card {
+        padding: 27px 22px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .brand {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <img
+      class="logo"
+      src="../cbt-smp/5-paket-baru/rbv-logo.webp.png"
+      alt="Logo Ruang Belajar Virtual"
+    >
+    <div class="brand">
+      RUANG BELAJAR VIRTUAL
+      <small>Belajar Lebih Mudah, Raih Prestasi Lebih Tinggi</small>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">PLATFORM BELAJAR DIGITAL</span>
+      <h1>Persiapkan TKA Matematika SMP dengan Lebih Percaya Diri!</h1>
+      <p>
+        Belajar melalui video pembelajaran, buku digital,
+        dan latihan soal berbasis aplikasi CBT.
+        Belajar kapan saja dan di mana saja.
+      </p>
+    </div>
+
+    <div class="math-art" aria-hidden="true">
+      ∑ π<br>√x²
+    </div>
+  </section>
+
+  <main class="content">
+
+    <section class="login-card">
+      <h2>Selamat Datang!</h2>
+      <p class="subtitle">
+        Silakan masuk menggunakan email dan password
+        yang telah terdaftar di Ruang Belajar Virtual.
+      </p>
+
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Masukkan email terdaftar"
+          autocomplete="username"
+          required
+        >
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Masukkan password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit" id="loginButton">
+          MASUK KE RUANG BELAJAR
+        </button>
+
+        <div id="message" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <div class="icon">🎬</div>
+        <h3>Video Pembelajaran</h3>
+        <p>Pelajari konsep Matematika melalui penjelasan video.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">📘</div>
+        <h3>Buku Digital</h3>
+        <p>Ringkasan materi, contoh soal, dan pembahasan.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">💻</div>
+        <h3>Tryout CBT</h3>
+        <p>Latihan dan simulasi TKA melalui lima paket tryout.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Ruang Belajar Virtual. Semua Hak Dilindungi.
+  </footer>
+
+  <script>
+    const SUPABASE_URL =
+      "https://gfhtpcmgtklmyfbqmapi.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_Wnq_BLYgtYl6bTye0QpdRg_Tb1LsKnF";
+
+    const client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const DASHBOARD_URL =
+      "../cbt-smp/5-paket-baru/";
+
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    async function checkSession() {
+      const { data } = await client.auth.getSession();
+
+      if (data.session) {
+        window.location.replace(DASHBOARD_URL);
+      }
+    }
+
+    checkSession();
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      button.disabled = true;
+      button.textContent = "MEMERIKSA AKUN...";
+      message.style.color = "#555";
+      message.textContent = "Sedang memeriksa data login...";
+
+      try {
+        const { data, error } =
+          await client.auth.signInWithPassword({
+            email,
+            password
+          });
+
+        if (error) throw error;
+
+        if (data.session) {
+          message.style.color = "green";
+          message.textContent = "Login berhasil. Mengarahkan ke dashboard...";
+
+          window.location.replace(DASHBOARD_URL);
+        }
+
+      } catch (error) {
+        message.style.color = "#d32f2f";
+        message.textContent =
+          "Login gagal. Periksa kembali email dan password Anda.";
+
+        button.disabled = false;
+        button.textContent = "MASUK KE RUANG BELAJAR";
+      }
+    });
+  </script>
+
+</body>
+</html>
