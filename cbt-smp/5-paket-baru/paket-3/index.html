@@ -179,22 +179,44 @@ const hasQuestionBank = Array.isArray(window.questions) && window.questions.leng
 const questions = hasQuestionBank ? window.questions : [];
 
 // Pemetaan materi Paket 3
+
 const topicByQuestionNumber = {
-  1:"Bilangan", 2:"Bilangan", 3:"Bilangan",
-  4:"Bilangan", 5:"Bilangan", 6:"Aljabar",
-  7:"Aljabar", 8:"Aljabar", 9:"Aljabar",
-  10:"Aljabar", 11:"Geometri", 12:"Geometri",
-  13:"Geometri", 14:"Geometri", 15:"Geometri",
-  16:"Bilangan", 17:"Bilangan", 18:"Aljabar",
-  19:"Aljabar", 20:"Geometri", 21:"Geometri",
-  22:"Peluang", 23:"Bilangan", 24:"Bilangan",
-  25:"Aljabar", 26:"Geometri", 27:"Geometri",
-  28:"Geometri", 29:"Statistika", 30:"Peluang"
+  1: "Bilangan",
+  2: "Bilangan",
+  3: "Bilangan",
+  4: "Bilangan",
+  5: "Bilangan",
+  6: "Aljabar",
+  7: "Bilangan",
+  8: "Aljabar",
+  9: "Aljabar",
+  10: "Aljabar",
+  11: "Geometri dan Pengukuran",
+  12: "Geometri dan Pengukuran",
+  13: "Geometri dan Pengukuran",
+  14: "Geometri dan Pengukuran",
+  15: "Geometri dan Pengukuran",
+  16: "Bilangan",
+  17: "Bilangan",
+  18: "Bilangan",
+  19: "Aljabar",
+  20: "Geometri dan Pengukuran",
+  21: "Geometri dan Pengukuran",
+  22: "Data dan Peluang",
+  23: "Bilangan",
+  24: "Bilangan",
+  25: "Aljabar",
+  26: "Geometri dan Pengukuran",
+  27: "Geometri dan Pengukuran",
+  28: "Geometri dan Pengukuran",
+  29: "Data dan Peluang",
+  30: "Data dan Peluang"
 };
 
 questions.forEach((q, i) => {
   q.category = topicByQuestionNumber[i + 1] || "Lainnya";
 });
+
 
 if (hasQuestionBank) {
   answers = Array(questions.length).fill(null);
@@ -535,7 +557,14 @@ function finishExam(auto = false) {
   );
 
   const percent = Math.round(score / questions.length * 100);
-  const categories = ["Bilangan", "Aljabar", "Geometri", "Statistika", "Peluang"];
+  
+const categories = [
+  "Bilangan",
+  "Aljabar",
+  "Geometri dan Pengukuran",
+  "Data dan Peluang"
+];
+
 
   const breakdown = categories.map(name => {
     const ids = questions
