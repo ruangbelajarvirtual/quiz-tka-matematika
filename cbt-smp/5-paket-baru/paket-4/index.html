@@ -213,25 +213,42 @@ let timeLeft=EXAM_DURATION_SECONDS,timerInterval=null,examFinished=false;
 const hasQuestionBank=Array.isArray(window.questions)&&window.questions.length===30;
 const questions=hasQuestionBank?window.questions:[];
 
-/* Kategori materi dibaca dari isi soal agar laporan materi tidak memakai
-   pemetaan nomor dari paket lain. */
-function inferCategory(q){
-  const source=[
-    q.question||"",
-    q.explanation||"",
-    ...(q.options||[]),
-    ...(q.statements||[]).map(s=>s.text||"")
-  ].join(" ").toLowerCase();
 
-  if(/peluang|probabilitas|acak|dadu|koin|kemungkinan|ruang sampel/.test(source))return "Peluang";
-  if(/median|modus|rata-rata|rerata|diagram|tabel frekuensi|jangkauan|data siswa|data nilai|statistik/.test(source))return "Statistika";
-  if(/persamaan|pertidaksamaan|variabel|koefisien|fungsi|pola bilangan|barisan|deret|suku ke-|aljabar|substitusi|eliminasi|gradien|linear/.test(source))return "Aljabar";
-  if(/sudut|segitiga|persegi|persegi panjang|lingkaran|trapesium|jajar genjang|keliling|luas|volume|kubus|balok|prisma|limas|tabung|kerucut|bola|pythagoras|pithagoras|skala|koordinat|bangun datar|bangun ruang|transformasi/.test(source))return "Geometri";
-  return "Bilangan";
-}
+const topicByQuestionNumber = {
+  1: "Bilangan",
+  2: "Bilangan",
+  3: "Bilangan",
+  4: "Bilangan",
+  5: "Geometri dan Pengukuran",
+  6: "Aljabar",
+  7: "Aljabar",
+  8: "Aljabar",
+  9: "Bilangan",
+  10: "Aljabar",
+  11: "Geometri dan Pengukuran",
+  12: "Geometri dan Pengukuran",
+  13: "Geometri dan Pengukuran",
+  14: "Geometri dan Pengukuran",
+  15: "Data dan Peluang",
+  16: "Bilangan",
+  17: "Bilangan",
+  18: "Aljabar",
+  19: "Geometri dan Pengukuran",
+  20: "Geometri dan Pengukuran",
+  21: "Geometri dan Pengukuran",
+  22: "Data dan Peluang",
+  23: "Bilangan",
+  24: "Aljabar",
+  25: "Bilangan",
+  26: "Geometri dan Pengukuran",
+  27: "Geometri dan Pengukuran",
+  28: "Data dan Peluang",
+  29: "Data dan Peluang",
+  30: "Geometri dan Pengukuran"
+};
 
-questions.forEach(q=>{
-  if(!q.category)q.category=inferCategory(q);
+questions.forEach((q, i) => {
+  q.category = topicByQuestionNumber[i + 1] || "Lainnya";
 });
 
 if(hasQuestionBank){
@@ -473,7 +490,14 @@ function finishExam(auto=false){
 
   const score=questions.reduce((total,q,i)=>total+(answerIsCorrect(q,answers[i])?1:0),0);
   const percent=Math.round(score/questions.length*100);
-  const categories=["Bilangan","Aljabar","Geometri","Statistika","Peluang"];
+  
+const categories = [
+  "Bilangan",
+  "Aljabar",
+  "Geometri dan Pengukuran",
+  "Data dan Peluang"
+];
+
 
   const breakdown=categories.map(name=>{
     const ids=questions.map((q,i)=>q.category===name?i:-1).filter(i=>i>=0);
