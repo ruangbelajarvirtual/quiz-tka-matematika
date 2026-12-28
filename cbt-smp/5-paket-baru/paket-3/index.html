@@ -188,6 +188,7 @@ let timerInterval = null;
 let examFinished = false;
 let resultSaved = false;
 let savingResult = false;
+let lastSaveError = "";
 let finalScore = null;
 let finalPercent = null;
 
@@ -582,8 +583,10 @@ function answerIsCorrect(q, user) {
 
 async function saveExamResult() {
   if (resultSaved) return true;
-  if (savingResult || !currentUser) return false;
+  if (savingResult) return false;
+  if (!currentUser) { lastSaveError = "Akun siswa belum terdeteksi. Silakan login ulang."; return false; }
   savingResult = true;
+  lastSaveError = "";
 
   const durationSeconds = Math.max(0, EXAM_DURATION_SECONDS - timeLeft);
   const categories = [
@@ -618,6 +621,7 @@ async function saveExamResult() {
     return true;
   } catch (error) {
     console.error("Gagal menyimpan hasil Paket 3:", error);
+    lastSaveError = error?.message || error?.details || String(error);
     savingResult = false;
     return false;
   }
@@ -647,7 +651,7 @@ function buildResultReport(saved) {
     : "<li>Pertahankan kemampuan dengan latihan soal campuran secara berkala.</li>";
   const saveNotice = saved
     ? '<div class="notice" id="saveNotice" style="border-color:#9bd2ae;background:#f0fbf3;color:#176b36">✓ Hasil tryout berhasil disimpan ke akun RBV.</div>'
-    : '<div class="notice" id="saveNotice">Hasil ujian sudah dihitung, tetapi belum berhasil disimpan. Silakan coba simpan kembali.</div>';
+    : `<div class="notice" id="saveNotice">Hasil ujian sudah dihitung, tetapi belum berhasil disimpan.<br><b>Pesan sistem:</b> ${escapeHtml(lastSaveError || "Belum ada rincian kesalahan. Klik COBA SIMPAN HASIL.")}</div>`;
   const retryButton = saved ? "" : '<button id="retrySaveButton" onclick="retrySaveResult()" style="background:#1757b8;color:white;padding:12px 20px;border:0;border-radius:8px;cursor:pointer">COBA SIMPAN HASIL</button>';
 
   document.getElementById("modalTitle").textContent = "Laporan Hasil TRYOUT PAKET 3";
