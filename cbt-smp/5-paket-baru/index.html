@@ -369,6 +369,7 @@ async function checkDashboardLogin() {
 
     document.getElementById("welcomeName").textContent = name;
     document.getElementById("headerName").textContent = name;
+
     await loadTryoutResults(user.id);
 
   } catch (error) {
@@ -376,6 +377,8 @@ async function checkDashboardLogin() {
     window.location.replace("../../rbv-login/");
   }
 }
+
+checkDashboardLogin();
 // ==========================================
 // AMBIL DAN TAMPILKAN HASIL TRYOUT SISWA
 // ==========================================
